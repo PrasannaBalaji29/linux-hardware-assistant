@@ -1,5 +1,5 @@
 {
-  "description": "Thin laptop with soldered LPDDR4X RAM (cannot be upgraded), AMD graphics, no NVIDIA",
+  "description": "Thin laptop with soldered LPDDR4 RAM (cannot be upgraded), AMD graphics, no NVIDIA",
   "missing_commands": [
     "nvidia_smi"
   ],

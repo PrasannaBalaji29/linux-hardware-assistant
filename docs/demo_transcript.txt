@@ -1,0 +1,50 @@
+REAL output of this program using the built-in SAMPLE machines (not anyone's real hardware).
+Brain: offline rules engine. Tool lines show what the assistant was allowed to read.
+
+==============================================================================
+Sample machine: laptop - Dell-style laptop: 16 GB in 1 of 2 SODIMM slots, NVMe SSD, Intel + NVIDIA GPUs, battery
+==============================================================================
+
+you> How much RAM do I have?
+  [tool] get_memory_info -> ok
+assistant> You have 16 GB of RAM installed in 1 of 2 slots (DDR4, 3200 MT/s). The system can use 15.5 GB of it, and 9.7 GB is free right now.
+
+you> Can I add more RAM, and how much?
+  [tool] get_memory_upgrade_info -> ok
+assistant> You have 16 GB in 1 of 2 slots. The BIOS reports a maximum of 64 GB, so you can add a module of up to 32 GB in the free slot. Buy modules that match: DDR4 SODIMM at about 3200 MT/s. The maximum is what the BIOS reports; the real limit also depends on the CPU, so check the laptop's service manual before buying.
+
+you> Is my SSD NVMe?
+  [tool] get_storage_info -> ok
+assistant> Yes, your 512 GB KBG40ZNS512G NVMe KIOXIA 512GB is an NVMe SSD. You also have: 1 TB Portable SSD T5 (USB external drive, mounted at /media/user/T5).
+
+you> and what about the GPU?
+  [tool] get_gpu_info -> ok
+assistant> Graphics: Intel TigerLake-LP GT2 [Iris Xe Graphics] (likely integrated into the CPU); NVIDIA GP108M [GeForce MX350] (likely a dedicated graphics card, 2 GB VRAM).
+
+you> how healthy is my battery?
+  [tool] get_battery_info -> ok
+assistant> Battery is at 78% (discharging), holding about 88.0% of its original capacity after 212 charge cycles.
+
+==============================================================================
+Sample machine: soldered - Thin laptop with soldered LPDDR4 RAM (cannot be upgraded), AMD graphics, no NVIDIA
+==============================================================================
+
+you> Can I add more RAM, and how much?
+  [tool] get_memory_upgrade_info -> ok
+assistant> You have 16 GB in 2 of 2 slots. The memory chips look soldered to the motherboard, so RAM cannot be added.
+
+==============================================================================
+Sample machine: locked_down - Minimal setup: no root access for dmidecode, lspci and nvidia-smi not installed, no DMI/battery info exposed
+==============================================================================
+
+you> Can I add more RAM, and how much?
+  [tool] get_memory_upgrade_info -> could not read
+assistant> I can't determine that: 'dmidecode' needs root permission. Without it the slot count and the maximum supported RAM cannot be determined. dmidecode needs root. Run `python -m hwassist --print-sudoers`, add the printed line with `sudo visudo -f /etc/sudoers.d/hwassist`, then ask again (or start the assistant with sudo). What I can see is 7.6 GB of usable RAM.
+
+you> what GPU do I have?
+  [tool] get_gpu_info -> could not read
+assistant> I can't determine that: 'lspci' is not installed on this machine. Install it with `sudo apt install pciutils` (Debian/Ubuntu) or `sudo dnf install pciutils` (Fedora).
+
+you> what is the capital of France?
+assistant> I can answer questions about this computer's hardware: CPU, RAM (including upgrades and slots), storage (SSD/NVMe/HDD), graphics, battery, and the system/BIOS/OS. Try: "How much RAM do I have?", "Can I add more RAM, and how much?", "Is my SSD NVMe?" or "What GPU do I have?".
+
