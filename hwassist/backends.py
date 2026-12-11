@@ -160,9 +160,9 @@ def fmt_cpu(d: Dict[str, Any], notes: List[str]) -> str:
     s = "Your CPU is %s." % (d.get("model_name") or "not identified")
     cores = []
     if d.get("physical_cores"):
-        cores.append("%d physical cores" % d["physical_cores"])
+        cores.append("%d physical core%s" % (d["physical_cores"], "" if d["physical_cores"] == 1 else "s"))
     if d.get("logical_cpus"):
-        cores.append("%d threads" % d["logical_cpus"])
+        cores.append("%d thread%s" % (d["logical_cpus"], "" if d["logical_cpus"] == 1 else "s"))
     if cores:
         s += " It has " + " and ".join(cores)
     if d.get("max_ghz"):

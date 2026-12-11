@@ -13,7 +13,7 @@ Deadline for the assignment: Dec 14, 10:00 AM. Problem 2 (this project) built fi
 
 ## Test results (numbers are from the build sandbox, a Linux VM, not from your laptop)
 
-- **134 automated tests passed**, 0 failed, on two consecutive full runs (Python 3.12).
+- **135 automated tests passed**, 0 failed, on two consecutive full runs (Python 3.12).
 - A clean-environment install (`pip install .` in a fresh venv, run from another folder) worked, including the bundled sample data.
 - Real `lscpu`, `free`, `lsblk`, `/proc/meminfo`, `/proc/cpuinfo`, `/etc/os-release` output from the sandbox itself was parsed by the live tests.
 - Bugs found by testing and fixed: empty sudoers username fell back silently; fake machine reported "denied" commands as "missing"; RAM/disk sizes were truncated instead of rounded (2 GB swap printed as "1 GB").

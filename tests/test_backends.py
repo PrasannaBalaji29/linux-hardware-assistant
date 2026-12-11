@@ -177,3 +177,9 @@ def test_ollama_ready_and_pick_backend(ollama):
     assert isinstance(B.pick_backend("rules")[0], B.RulesBackend)
     with pytest.raises(BackendError):
         B.pick_backend("ollama", "llama3.2", "http://127.0.0.1:1")
+
+
+def test_cpu_answer_grammar_for_single_core():
+    from hwassist.backends import fmt_cpu
+    s = fmt_cpu({"model_name": "X", "physical_cores": 1, "logical_cpus": 1, "max_ghz": None, "is_virtual_machine": False}, [])
+    assert "1 physical core and 1 thread" in s and "cores" not in s and "threads" not in s
