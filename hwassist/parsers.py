@@ -70,7 +70,7 @@ def human_mem(n: Optional[int]) -> Optional[str]:
         return None
     if n >= GIB:
         v = n / GIB
-        return ("%d GB" % v) if abs(v - round(v)) < 0.05 else ("%.1f GB" % v)
+        return ("%d GB" % round(v)) if abs(v - round(v)) < 0.05 else ("%.1f GB" % v)
     return "%d MB" % round(n / MIB)
 
 
@@ -80,7 +80,7 @@ def human_disk(n: Optional[int]) -> Optional[str]:
         return None
     if n >= 10 ** 12:
         v = n / 10 ** 12
-        return ("%d TB" % v) if abs(v - round(v)) < 0.05 else ("%.1f TB" % v)
+        return ("%d TB" % round(v)) if abs(v - round(v)) < 0.05 else ("%.1f TB" % v)
     if n >= 10 ** 9:
         return "%d GB" % round(n / 10 ** 9)
     return "%d MB" % round(n / 10 ** 6)
@@ -363,7 +363,7 @@ def classify_disk(name: str, tran: Optional[str], rota: Optional[bool]) -> Dict[
     if rota is False:
         return {"kind": "SATA SSD" if tran in ("sata", "ata") else "SSD", "is_nvme": False, "is_ssd": True}
     if rota is True:
-        return {"kind": "HDD (spinning hard disk)", "is_nvme": False, "is_ssd": False}
+        return {"kind": "HDD, a spinning hard disk", "is_nvme": False, "is_ssd": False}
     return {"kind": "unknown type", "is_nvme": False, "is_ssd": None}
 
 

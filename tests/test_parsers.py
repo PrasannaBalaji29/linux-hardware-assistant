@@ -204,3 +204,11 @@ def test_nvidia_smi():
 def test_os_release():
     assert P.parse_os_release('PRETTY_NAME="Ubuntu 22.04.4 LTS"\nID=ubuntu\n')["pretty_name"] == "Ubuntu 22.04.4 LTS"
     assert P.parse_os_release("")["pretty_name"] is None
+
+
+def test_rounding_regression_never_truncates():
+    # 2 GB of swap (2147479552 bytes) once printed as "1 GB" because of int truncation.
+    assert P.human_mem(2147479552) == "2 GB"
+    assert P.human_mem(16 * 1024 ** 3 - 1000) == "16 GB"
+    assert P.human_disk(1980000000000) == "2 TB"
+    assert P.human_disk(999000000000) == "999 GB"
