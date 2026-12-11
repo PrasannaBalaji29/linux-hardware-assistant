@@ -467,3 +467,5 @@ CHASSIS = {
     "14": "Sub-notebook", "30": "Tablet", "31": "Convertible", "32": "Detachable",
     "35": "Mini PC", "36": "Stick PC",
 }
+
+real_value = _real  # public alias used by tools.py
