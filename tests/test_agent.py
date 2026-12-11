@@ -136,3 +136,15 @@ def test_prompt_injection_in_hardware_strings_stays_data(tmp_path):
     tool_content = agent.history[2]["content"]
     assert "\n" not in tool_content and "\x07" not in tool_content
     assert [m["role"] for m in llm.seen[1]].count("system") == 1
+
+
+def test_backend_failure_leaves_no_half_finished_history():
+    class Down:
+        name = "down"
+        def chat(self, messages, tools):
+            raise A.BackendError("offline")
+
+    agent = Agent(Down(), FixtureRunner("laptop"))
+    with pytest.raises(A.BackendError):
+        agent.ask("cpu?")
+    assert agent.history == []

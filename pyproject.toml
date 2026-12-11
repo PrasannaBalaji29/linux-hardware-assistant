@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hwassist"
+version = "0.1.0"
+description = "A safe, local, tool-calling Q&A assistant for your Linux laptop's hardware"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []          # standard library only; Ollama is talked to over plain HTTP
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+hwassist = "hwassist.cli:main"
+
+[tool.setuptools]
+packages = ["hwassist"]
+
+[tool.setuptools.package-data]
+hwassist = ["fixtures/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

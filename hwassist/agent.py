@@ -95,6 +95,14 @@ class Agent:
         question = (question or "").strip()
         if not question:
             return "Please type a question about your hardware."
+        mark = len(self.history)
+        try:
+            return self._ask(question)
+        except Exception:
+            del self.history[mark:]  # drop the half-finished exchange so the next question starts clean
+            raise
+
+    def _ask(self, question: str) -> str:
         self.history.append({"role": "user", "content": question})
         schemas = T.tool_schemas()
         tool_calls_used = 0
