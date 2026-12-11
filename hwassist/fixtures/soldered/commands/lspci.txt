@@ -1,0 +1,2 @@
+00:00.0 "Host bridge" "Advanced Micro Devices, Inc. [AMD]" "Renoir/Cezanne Root Complex" "Lenovo" "Device 5095"
+05:00.0 "VGA compatible controller" "Advanced Micro Devices, Inc. [AMD/ATI]" "Lucienne" -rc5 "Lenovo" "Device 5095"

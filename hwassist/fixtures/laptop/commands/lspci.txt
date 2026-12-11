@@ -1,0 +1,4 @@
+00:00.0 "Host bridge" "Intel Corporation" "11th Gen Core Processor Host Bridge/DRAM Registers" -r01 "Dell" "Device 0a5c"
+00:02.0 "VGA compatible controller" "Intel Corporation" "TigerLake-LP GT2 [Iris Xe Graphics]" -r01 "Dell" "Device 0a5c"
+00:14.3 "Network controller" "Intel Corporation" "Tiger Lake PCH CNVi WiFi" -r20 "Intel Corporation" "Wi-Fi 6 AX201 160MHz"
+01:00.0 "3D controller" "NVIDIA Corporation" "GP108M [GeForce MX350]" -ra1 "Dell" "Device 0a5c"

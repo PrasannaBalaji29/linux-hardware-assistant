@@ -1,0 +1,10 @@
+{
+  "description": "Minimal setup: no root access for dmidecode, lspci and nvidia-smi not installed, no DMI/battery info exposed",
+  "missing_commands": [
+    "lspci",
+    "nvidia_smi"
+  ],
+  "denied_commands": [
+    "dmidecode_memory"
+  ]
+}

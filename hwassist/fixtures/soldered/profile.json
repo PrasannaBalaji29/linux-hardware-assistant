@@ -1,0 +1,7 @@
+{
+  "description": "Thin laptop with soldered LPDDR4X RAM (cannot be upgraded), AMD graphics, no NVIDIA",
+  "missing_commands": [
+    "nvidia_smi"
+  ],
+  "denied_commands": []
+}

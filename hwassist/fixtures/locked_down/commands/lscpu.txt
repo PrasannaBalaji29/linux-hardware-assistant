@@ -1,0 +1,8 @@
+Architecture:                    x86_64
+CPU(s):                          4
+Vendor ID:                       GenuineIntel
+Model name:                      Intel(R) Core(TM) i3-7100U CPU @ 2.40GHz
+Thread(s) per core:              2
+Core(s) per socket:              2
+Socket(s):                       1
+CPU max MHz:                     2400.0000

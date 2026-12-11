@@ -1,0 +1,62 @@
+{
+   "blockdevices": [
+      {
+         "name": "loop0",
+         "size": 63938560,
+         "type": "loop",
+         "mountpoint": "/snap/core20/2182",
+         "model": null,
+         "rota": false,
+         "tran": null
+      },
+      {
+         "name": "nvme0n1",
+         "size": 512110190592,
+         "type": "disk",
+         "mountpoint": null,
+         "model": "KBG40ZNS512G NVMe KIOXIA 512GB",
+         "rota": false,
+         "tran": "nvme",
+         "children": [
+            {
+               "name": "nvme0n1p1",
+               "size": 1127219200,
+               "type": "part",
+               "mountpoint": "/boot/efi",
+               "model": null,
+               "rota": false,
+               "tran": null
+            },
+            {
+               "name": "nvme0n1p2",
+               "size": 510982971392,
+               "type": "part",
+               "mountpoint": "/",
+               "model": null,
+               "rota": false,
+               "tran": null
+            }
+         ]
+      },
+      {
+         "name": "sda",
+         "size": 1000204886016,
+         "type": "disk",
+         "mountpoint": null,
+         "model": "Portable SSD T5",
+         "rota": false,
+         "tran": "usb",
+         "children": [
+            {
+               "name": "sda1",
+               "size": 1000203091968,
+               "type": "part",
+               "mountpoint": "/media/user/T5",
+               "model": null,
+               "rota": false,
+               "tran": null
+            }
+         ]
+      }
+   ]
+}

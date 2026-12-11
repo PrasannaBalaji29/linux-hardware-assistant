@@ -1,0 +1,24 @@
+{
+   "blockdevices": [
+      {
+         "name": "sda",
+         "size": 500107862016,
+         "type": "disk",
+         "mountpoint": null,
+         "model": "WDC WD5000LPCX-2",
+         "rota": true,
+         "tran": "sata",
+         "children": [
+            {
+               "name": "sda1",
+               "size": 500106436608,
+               "type": "part",
+               "mountpoint": "/",
+               "model": null,
+               "rota": true,
+               "tran": null
+            }
+         ]
+      }
+   ]
+}

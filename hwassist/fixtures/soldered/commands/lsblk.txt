@@ -1,0 +1,33 @@
+{
+   "blockdevices": [
+      {
+         "name": "nvme0n1",
+         "size": 256060514304,
+         "type": "disk",
+         "mountpoint": null,
+         "model": "SAMSUNG MZVLQ256HAJD-000L2",
+         "rota": false,
+         "tran": "nvme",
+         "children": [
+            {
+               "name": "nvme0n1p1",
+               "size": 536870912,
+               "type": "part",
+               "mountpoint": "/boot/efi",
+               "model": null,
+               "rota": false,
+               "tran": null
+            },
+            {
+               "name": "nvme0n1p2",
+               "size": 255522529280,
+               "type": "part",
+               "mountpoint": "/",
+               "model": null,
+               "rota": false,
+               "tran": null
+            }
+         ]
+      }
+   ]
+}
