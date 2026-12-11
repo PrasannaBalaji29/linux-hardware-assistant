@@ -42,6 +42,9 @@ class OllamaBackend:
                 detail = json.loads(exc.read().decode("utf-8")).get("error", "")
             except Exception:
                 pass
+            if exc.code == 400 and "support tools" in detail.lower():
+                raise BackendError("The model '%s' cannot do tool calling, which this project needs. "
+                                   "Run: ollama pull llama3.2   then start with --model llama3.2 (or use --backend rules)." % self.model)
             if exc.code == 404:
                 raise BackendError("Ollama does not have the model '%s'. Run: ollama pull %s" % (self.model, self.model))
             raise BackendError("Ollama returned an error (%s) %s" % (exc.code, detail))

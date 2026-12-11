@@ -59,8 +59,8 @@ def test_rules_off_topic_gets_help_not_a_guess():
 
 # ------------------------------------------------ fake Ollama server (per docs)
 class FakeOllama:
-    def __init__(self, replies, tags=None, status=200):
-        self.replies, self.requests, self.status = list(replies), [], status
+    def __init__(self, replies, tags=None, status=200, error="model not found"):
+        self.replies, self.requests, self.status, self.error = list(replies), [], status, error
         self.tags = tags if tags is not None else ["llama3.2:latest"]
         outer = self
 
@@ -86,7 +86,7 @@ class FakeOllama:
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 outer.requests.append(body)
                 if outer.status != 200:
-                    return self._send(outer.status, {"error": "model not found"})
+                    return self._send(outer.status, {"error": outer.error})
                 self._send(200, outer.replies.pop(0))
 
         self.server = HTTPServer(("127.0.0.1", 0), H)
@@ -183,3 +183,9 @@ def test_cpu_answer_grammar_for_single_core():
     from hwassist.backends import fmt_cpu
     s = fmt_cpu({"model_name": "X", "physical_cores": 1, "logical_cpus": 1, "max_ghz": None, "is_virtual_machine": False}, [])
     assert "1 physical core and 1 thread" in s and "cores" not in s and "threads" not in s
+
+
+def test_model_without_tool_support_gets_a_clear_message(ollama):
+    srv = ollama([], status=400, error="phi3:mini does not support tools")
+    with pytest.raises(BackendError, match="ollama pull llama3.2"):
+        B.OllamaBackend("phi3:mini", srv.url).chat([{"role": "user", "content": "hi"}], [])
