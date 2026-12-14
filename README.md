@@ -97,3 +97,7 @@ python -m pytest -q
 ```
 
 See [`PROGRESS.md`](PROGRESS.md) for exactly what was tested, where, and what was **not** tested.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
